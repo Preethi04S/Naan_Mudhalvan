@@ -4,6 +4,8 @@
 
 > Revolutionizing Agriculture with AgriEdge: A Salesforce-powered platform that streamlines order management for farmers, products, and delivery logistics.
 
+🚀 **Live Demo:** [https://demo-three-dun-56.vercel.app](https://demo-three-dun-56.vercel.app)
+
 ---
 
 ## 📌 Project Overview
