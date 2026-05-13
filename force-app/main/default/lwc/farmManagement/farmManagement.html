@@ -1,0 +1,67 @@
+<template>
+    <lightning-card title="Farm Management" icon-name="standard:account">
+        <div class="slds-m-around_medium">
+
+            <!-- Register Farmer Form -->
+            <lightning-accordion allow-multiple-sections-open>
+                <lightning-accordion-section name="register" label="Register New Farmer">
+                    <div class="slds-grid slds-gutters slds-wrap">
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                            <lightning-input
+                                label="Farmer Name"
+                                value={farmerName}
+                                onchange={handleNameChange}
+                                required>
+                            </lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                            <lightning-input
+                                label="Phone Number"
+                                type="tel"
+                                value={farmerPhone}
+                                onchange={handlePhoneChange}>
+                            </lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                            <lightning-input
+                                label="Village"
+                                value={farmerVillage}
+                                onchange={handleVillageChange}>
+                            </lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                            <lightning-input
+                                label="Land (Acres)"
+                                type="number"
+                                value={farmerLand}
+                                onchange={handleLandChange}>
+                            </lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-m-top_small">
+                            <lightning-button
+                                label="Register Farmer"
+                                variant="brand"
+                                onclick={handleRegister}>
+                            </lightning-button>
+                        </div>
+                    </div>
+                </lightning-accordion-section>
+            </lightning-accordion>
+
+            <!-- Farmer List -->
+            <div class="slds-m-top_medium">
+                <template if:true={farmers.data}>
+                    <lightning-datatable
+                        key-field="Id"
+                        data={farmers.data}
+                        columns={columns}
+                        hide-checkbox-column>
+                    </lightning-datatable>
+                </template>
+                <template if:true={farmers.error}>
+                    <p class="slds-text-color_error">Error loading farmers.</p>
+                </template>
+            </div>
+        </div>
+    </lightning-card>
+</template>

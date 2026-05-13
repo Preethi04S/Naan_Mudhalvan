@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgriEdge — Salesforce Order Management | OrMange Ltd</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-icon">🌾</span>
+      <span class="logo-text">AgriEdge</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-page="dashboard">
+        <span class="nav-icon">📊</span> Dashboard
+      </a>
+      <a href="#" class="nav-item" data-page="orders">
+        <span class="nav-icon">📦</span> Orders
+      </a>
+      <a href="#" class="nav-item" data-page="farmers">
+        <span class="nav-icon">👨‍🌾</span> Farmers
+      </a>
+      <a href="#" class="nav-item" data-page="products">
+        <span class="nav-icon">🌱</span> Products
+      </a>
+      <a href="#" class="nav-item" data-page="reports">
+        <span class="nav-icon">📈</span> Reports
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <span class="sf-badge">Powered by Salesforce</span>
+    </div>
+  </aside>
+
+  <!-- ── MAIN ── -->
+  <main class="main">
+
+    <!-- Top Bar -->
+    <header class="topbar">
+      <button class="hamburger" id="hamburger">&#9776;</button>
+      <div class="topbar-title" id="topbar-title">Dashboard</div>
+      <div class="topbar-right">
+        <span class="org-name">OrMange Ltd</span>
+        <div class="avatar">PS</div>
+      </div>
+    </header>
+
+    <!-- ─────────── PAGE: DASHBOARD ─────────── -->
+    <section class="page active" id="page-dashboard">
+      <div class="page-header">
+        <h1>Welcome back, Preethi 👋</h1>
+        <p>Here's what's happening on your AgriEdge platform today.</p>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card kpi-blue">
+          <div class="kpi-icon">📦</div>
+          <div>
+            <p class="kpi-label">Total Orders</p>
+            <p class="kpi-value" id="kpi-total">247</p>
+          </div>
+        </div>
+        <div class="kpi-card kpi-orange">
+          <div class="kpi-icon">⏳</div>
+          <div>
+            <p class="kpi-label">Processing</p>
+            <p class="kpi-value" id="kpi-processing">38</p>
+          </div>
+        </div>
+        <div class="kpi-card kpi-purple">
+          <div class="kpi-icon">🚚</div>
+          <div>
+            <p class="kpi-label">Shipped</p>
+            <p class="kpi-value" id="kpi-shipped">61</p>
+          </div>
+        </div>
+        <div class="kpi-card kpi-green">
+          <div class="kpi-icon">✅</div>
+          <div>
+            <p class="kpi-label">Delivered</p>
+            <p class="kpi-value" id="kpi-delivered">142</p>
+          </div>
+        </div>
+        <div class="kpi-card kpi-teal">
+          <div class="kpi-icon">👨‍🌾</div>
+          <div>
+            <p class="kpi-label">Registered Farmers</p>
+            <p class="kpi-value">84</p>
+          </div>
+        </div>
+        <div class="kpi-card kpi-red">
+          <div class="kpi-icon">💰</div>
+          <div>
+            <p class="kpi-label">Revenue (INR)</p>
+            <p class="kpi-value">₹18.4L</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="charts-row">
+        <div class="chart-card">
+          <h3>Order Status Distribution</h3>
+          <div class="donut-wrapper">
+            <svg viewBox="0 0 200 200" class="donut-svg">
+              <circle class="donut-bg" cx="100" cy="100" r="70"/>
+              <!-- New: 6 -->
+              <circle class="donut-seg seg-new"        cx="100" cy="100" r="70" stroke-dasharray="15.3 424.7" stroke-dashoffset="0"/>
+              <!-- Processing: 15 -->
+              <circle class="donut-seg seg-processing" cx="100" cy="100" r="70" stroke-dasharray="38.2 401.8" stroke-dashoffset="-15.3"/>
+              <!-- Shipped: 25 -->
+              <circle class="donut-seg seg-shipped"    cx="100" cy="100" r="70" stroke-dasharray="63.6 376.4" stroke-dashoffset="-53.5"/>
+              <!-- Delivered: 57 (rest) -->
+              <circle class="donut-seg seg-delivered"  cx="100" cy="100" r="70" stroke-dasharray="317.3 122.7" stroke-dashoffset="-117.1"/>
+              <text x="100" y="95"  text-anchor="middle" class="donut-center-num">247</text>
+              <text x="100" y="112" text-anchor="middle" class="donut-center-lbl">Orders</text>
+            </svg>
+            <ul class="donut-legend">
+              <li><span class="dot dot-new"></span> New (6)</li>
+              <li><span class="dot dot-processing"></span> Processing (38)</li>
+              <li><span class="dot dot-shipped"></span> Shipped (61)</li>
+              <li><span class="dot dot-delivered"></span> Delivered (142)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <h3>Monthly Revenue (INR)</h3>
+          <div class="bar-chart">
+            <div class="bar-group">
+              <div class="bar" style="--h:55%" title="Jan ₹2.1L"></div><span>Jan</span>
+            </div>
+            <div class="bar-group">
+              <div class="bar" style="--h:70%" title="Feb ₹2.7L"></div><span>Feb</span>
+            </div>
+            <div class="bar-group">
+              <div class="bar" style="--h:48%" title="Mar ₹1.8L"></div><span>Mar</span>
+            </div>
+            <div class="bar-group">
+              <div class="bar" style="--h:82%" title="Apr ₹3.1L"></div><span>Apr</span>
+            </div>
+            <div class="bar-group">
+              <div class="bar bar-highlight" style="--h:100%" title="May ₹3.8L"></div><span>May</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Orders -->
+      <div class="table-card">
+        <div class="table-header">
+          <h3>Recent Orders</h3>
+          <button class="btn-secondary" onclick="showPage('orders')">View All</button>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Order #</th><th>Farmer</th><th>Village</th>
+                <th>Amount</th><th>Delivery Date</th><th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="recent-orders-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────── PAGE: ORDERS ─────────── -->
+    <section class="page" id="page-orders">
+      <div class="page-header">
+        <h1>Order Management</h1>
+        <button class="btn-primary" id="new-order-btn">+ New Order</button>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="filter-bar">
+        <input type="text" id="order-search" placeholder="Search by order # or farmer…" oninput="filterOrders()" />
+        <select id="status-filter" onchange="filterOrders()">
+          <option value="">All Statuses</option>
+          <option>New</option>
+          <option>Processing</option>
+          <option>Shipped</option>
+          <option>Delivered</option>
+          <option>Cancelled</option>
+        </select>
+      </div>
+
+      <div class="table-card">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Order #</th><th>Farmer</th><th>Village</th>
+                <th>Product</th><th>Amount</th><th>Delivery Date</th><th>Status</th><th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="orders-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- New Order Modal -->
+      <div class="modal-overlay hidden" id="order-modal">
+        <div class="modal">
+          <div class="modal-header">
+            <h2>Create New Order</h2>
+            <button class="modal-close" id="close-modal">&times;</button>
+          </div>
+          <div class="modal-body">
+            <label>Farmer
+              <select id="m-farmer">
+                <option value="">Select farmer…</option>
+              </select>
+            </label>
+            <label>Product
+              <select id="m-product">
+                <option value="">Select product…</option>
+              </select>
+            </label>
+            <label>Quantity
+              <input type="number" id="m-qty" min="1" value="1" oninput="calcTotal()" />
+            </label>
+            <label>Total Amount (INR)
+              <input type="text" id="m-total" readonly placeholder="Auto-calculated" />
+            </label>
+            <label>Delivery Date
+              <input type="date" id="m-date" />
+            </label>
+          </div>
+          <div class="modal-footer">
+            <button class="btn-secondary" id="cancel-modal">Cancel</button>
+            <button class="btn-primary" id="submit-order">Place Order</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────── PAGE: FARMERS ─────────── -->
+    <section class="page" id="page-farmers">
+      <div class="page-header">
+        <h1>Farmer Registry</h1>
+        <button class="btn-primary" id="new-farmer-btn">+ Register Farmer</button>
+      </div>
+
+      <div class="farmers-grid" id="farmers-grid"></div>
+
+      <!-- Register Farmer Modal -->
+      <div class="modal-overlay hidden" id="farmer-modal">
+        <div class="modal">
+          <div class="modal-header">
+            <h2>Register Farmer</h2>
+            <button class="modal-close" id="close-farmer-modal">&times;</button>
+          </div>
+          <div class="modal-body">
+            <label>Full Name <input type="text" id="f-name" placeholder="e.g. Ramu Krishnan" /></label>
+            <label>Phone     <input type="tel"  id="f-phone" placeholder="9876543210" /></label>
+            <label>Village   <input type="text" id="f-village" placeholder="e.g. Thanjavur" /></label>
+            <label>Land (Acres) <input type="number" id="f-land" min="0" step="0.5" placeholder="e.g. 5.5" /></label>
+          </div>
+          <div class="modal-footer">
+            <button class="btn-secondary" id="cancel-farmer-modal">Cancel</button>
+            <button class="btn-primary" id="submit-farmer">Register</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────── PAGE: PRODUCTS ─────────── -->
+    <section class="page" id="page-products">
+      <div class="page-header">
+        <h1>Product Catalog</h1>
+        <div class="filter-bar" style="margin-top:0">
+          <select id="cat-filter" onchange="filterProducts()">
+            <option value="">All Categories</option>
+            <option>Seeds</option>
+            <option>Fertilizers</option>
+            <option>Pesticides</option>
+            <option>Farm Equipment</option>
+            <option>Irrigation</option>
+          </select>
+        </div>
+      </div>
+      <div class="products-grid" id="products-grid"></div>
+    </section>
+
+    <!-- ─────────── PAGE: REPORTS ─────────── -->
+    <section class="page" id="page-reports">
+      <div class="page-header">
+        <h1>Reports &amp; Analytics</h1>
+      </div>
+      <div class="reports-grid">
+        <div class="report-card">
+          <h3>Top Farmers by Order Value</h3>
+          <table class="report-table">
+            <thead><tr><th>Farmer</th><th>Village</th><th>Orders</th><th>Revenue</th></tr></thead>
+            <tbody>
+              <tr><td>Arjun Patel</td><td>Coimbatore</td><td>34</td><td>₹3,82,000</td></tr>
+              <tr><td>Ramu Krishnan</td><td>Thanjavur</td><td>28</td><td>₹2,94,500</td></tr>
+              <tr><td>Selvi Murugan</td><td>Madurai</td><td>22</td><td>₹1,76,200</td></tr>
+              <tr><td>Balu Sundaram</td><td>Tirunelveli</td><td>18</td><td>₹1,42,800</td></tr>
+              <tr><td>Kavitha Raj</td><td>Salem</td><td>15</td><td>₹98,500</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="report-card">
+          <h3>Revenue by Product Category</h3>
+          <div class="hbar-chart" id="cat-chart"></div>
+        </div>
+        <div class="report-card wide">
+          <h3>Order Fulfilment Timeline</h3>
+          <div class="timeline-bars" id="timeline"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+-- ============================================================
+-- AgriEdge OrMange Ltd - Sample Data Queries
+-- Run these in Salesforce Developer Console / VS Code
+-- ============================================================
+
+-- Insert sample farmers
+INSERT INTO Farmer__c (Name, Phone__c, Village__c, LandAcres__c) VALUES
+  ('Ramu Krishnan',   '9876543210', 'Thanjavur',   8.5),
+  ('Selvi Murugan',   '9845012345', 'Madurai',     4.0),
+  ('Arjun Patel',     '9901234567', 'Coimbatore',  12.0),
+  ('Kavitha Raj',     '9787654321', 'Salem',        3.5),
+  ('Balu Sundaram',   '9712345678', 'Tirunelveli',  6.0);
+
+-- Insert sample products
+INSERT INTO AgriProduct__c (Name, Category__c, UnitPrice__c) VALUES
+  ('Paddy Seeds (5kg)',        'Seeds',          450.00),
+  ('Maize Seeds (2kg)',        'Seeds',          320.00),
+  ('Urea Fertilizer (50kg)',   'Fertilizers',    800.00),
+  ('DAP Fertilizer (50kg)',    'Fertilizers',   1200.00),
+  ('Neem Pesticide (1L)',      'Pesticides',     250.00),
+  ('Drip Irrigation Kit',      'Irrigation',    5500.00),
+  ('Hand Tractor (Mini)',      'Farm Equipment',45000.00),
+  ('Soil pH Tester',           'Farm Equipment',  850.00);
+
+-- Query all orders with farmer details
+SELECT Id, Name, Status__c, TotalAmount__c, DeliveryDate__c,
+       Farmer__r.Name, Farmer__r.Village__c
+FROM AgriOrder__c
+ORDER BY CreatedDate DESC;
+
+-- Order count by status
+SELECT Status__c, COUNT(Id) OrderCount
+FROM AgriOrder__c
+GROUP BY Status__c;
+
+-- Revenue by village
+SELECT Farmer__r.Village__c Village, SUM(TotalAmount__c) TotalRevenue
+FROM AgriOrder__c
+GROUP BY Farmer__r.Village__c
+ORDER BY TotalRevenue DESC;

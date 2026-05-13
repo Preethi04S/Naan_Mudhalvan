@@ -1,0 +1,25 @@
+.kpi-card {
+    padding: 1rem;
+    border-radius: 8px;
+    text-align: center;
+    color: #fff;
+    margin-bottom: 0.5rem;
+}
+
+.kpi-new        { background-color: #1589ee; }
+.kpi-processing { background-color: #ff9a00; }
+.kpi-shipped    { background-color: #7B5EA7; }
+.kpi-delivered  { background-color: #2e844a; }
+
+.kpi-label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin: 0;
+    opacity: 0.9;
+}
+
+.kpi-value {
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0.25rem 0 0;
+}
